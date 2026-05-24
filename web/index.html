@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini BD Compiler</title>
+</head>
+<body>
+
+<h2>Lenguaje de Base de Datos</h2>
+
+<textarea id="codigo" rows="15" cols="60">
+crear empresa
+tabla depto
+inicio
+nombre letras
+codigo numeros
+fin
+cerrar
+</textarea>
+
+<br>
+
+<button onclick="compilar()">Compilar y Ejecutar</button>
+
+<h3>Salida:</h3>
+<textarea id="salida" rows="15" cols="60"></textarea>
+
+<script>
+function compilar(){
+
+fetch("api.php", {
+    method: "POST",
+    body: document.getElementById("codigo").value
+})
+.then(res => res.text())
+.then(data => {
+    document.getElementById("salida").value = data;
+});
+
+}
+</script>
+
+</body>
+</html>
